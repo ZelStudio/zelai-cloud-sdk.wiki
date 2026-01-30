@@ -1,6 +1,6 @@
 # API Reference
 
-Complete reference of all REST and WebSocket endpoints available in the ZelAI API.
+Complete reference of all REST and WebSocket endpoints available in the 2DAI API.
 
 ## Table of Contents
 
@@ -336,7 +336,7 @@ Recent usage logs with filtering.
         "tokensUsed": 118,
         "metadata": {
           "promptLength": 17,
-          "model": "ZelAI-LLM",
+          "model": "2DAI-LLM",
           "tokensUsed": 118,
           "promptTokens": 112,
           "completionTokens": 6,
@@ -610,6 +610,7 @@ Generate a video from an image.
 ```json
 {
   "imageId": "f71f8d0d-488f-4b94-a260-06de434ae5ed",
+  "prompt": "the scene view (the camera) pans left, smooth motion",
   "duration": 3,
   "fps": 16
 }
@@ -618,6 +619,7 @@ Generate a video from an image.
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `imageId` | string | Yes | Source image CDN ID |
+| `prompt` | string | No | Motion/animation prompt (e.g., "the scene view (the camera) pans left", "zoom in slowly") |
 | `duration` | number | No | Duration in seconds: 1-10 (default: 5) |
 | `fps` | number | No | Frames per second: 8-60 (default: 16) |
 
@@ -879,10 +881,10 @@ Drop-in compatibility with OpenAI's API format.
   "object": "list",
   "data": [
     {
-      "id": "ZelAI-LLM",
+      "id": "2DAI-LLM",
       "object": "model",
       "created": 1769121035,
-      "owned_by": "ZelAI"
+      "owned_by": "2DAI"
     }
   ]
 }
@@ -892,17 +894,17 @@ Drop-in compatibility with OpenAI's API format.
 |-------|------|-------------|
 | `object` | string | Always `"list"` |
 | `data` | array | Array of available models |
-| `data[].id` | string | Model identifier (`ZelAI-LLM`) |
+| `data[].id` | string | Model identifier (`2DAI-LLM`) |
 | `data[].object` | string | Always `"model"` |
 | `data[].created` | number | Unix timestamp of model creation |
-| `data[].owned_by` | string | Model owner (`ZelAI`) |
+| `data[].owned_by` | string | Model owner (`2DAI`) |
 
 ### POST /v1/chat/completions (non-streaming)
 
 **Request:**
 ```json
 {
-  "model": "ZelAI-LLM",
+  "model": "2DAI-LLM",
   "messages": [
     { "role": "system", "content": "You are a helpful assistant." },
     { "role": "user", "content": "Hello!" }
@@ -914,7 +916,7 @@ Drop-in compatibility with OpenAI's API format.
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `model` | string | No | Model ID: `ZelAI-LLM` or `default` |
+| `model` | string | No | Model ID: `2DAI-LLM` or `default` |
 | `messages` | array | Yes | Array of chat messages |
 | `messages[].role` | string | Yes | Message role: `system`, `user`, `assistant` |
 | `messages[].content` | string | Yes | Message content |
@@ -953,7 +955,7 @@ Drop-in compatibility with OpenAI's API format.
 | `id` | string | Unique completion ID |
 | `object` | string | Always `"chat.completion"` |
 | `created` | number | Unix timestamp |
-| `model` | string | Model used (`ZelAI-LLM`) |
+| `model` | string | Model used (`2DAI-LLM`) |
 | `choices` | array | Array of completion choices |
 | `choices[].index` | number | Choice index (always `0`) |
 | `choices[].message.role` | string | Always `"assistant"` |
@@ -963,14 +965,14 @@ Drop-in compatibility with OpenAI's API format.
 | `usage.completion_tokens` | number | Output tokens generated |
 | `usage.total_tokens` | number | Total tokens used |
 
-> **Note:** Use model `"ZelAI-LLM"` or `"default"` for the request.
+> **Note:** Use model `"2DAI-LLM"` or `"default"` for the request.
 
 ### POST /v1/chat/completions (streaming)
 
 **Request:**
 ```json
 {
-  "model": "ZelAI-LLM",
+  "model": "2DAI-LLM",
   "messages": [{ "role": "user", "content": "Hi!" }],
   "stream": true
 }
@@ -1009,8 +1011,8 @@ data: [DONE]
 import OpenAI from 'openai';
 
 const client = new OpenAI({
-  apiKey: 'zelai_pk_your_key',
-  baseURL: 'https://api.zelstudio.com/v1'
+  apiKey: '2dai_pk_your_key',
+  baseURL: 'https://api.2dai.io/v1'
 });
 
 // Works exactly like OpenAI API
@@ -1025,14 +1027,14 @@ for await (const chunk of completion) {
 }
 ```
 
-> **Note:** Use model `"zelai-llm"` or `"default"` for the request.
+> **Note:** Use model `"2dai-llm"` or `"default"` for the request.
 
 ### POST /v1/chat/completions (streaming)
 
 **Request:**
 ```json
 {
-  "model": "ZelAI-LLM",
+  "model": "2DAI-LLM",
   "messages": [{ "role": "user", "content": "Hi!" }],
   "stream": true
 }
@@ -1071,8 +1073,8 @@ data: [DONE]
 import OpenAI from 'openai';
 
 const client = new OpenAI({
-  apiKey: 'zelai_pk_your_key',
-  baseURL: 'https://api.zelstudio.com/v1'
+  apiKey: '2dai_pk_your_key',
+  baseURL: 'https://api.2dai.io/v1'
 });
 
 // Works exactly like OpenAI API
@@ -1093,7 +1095,7 @@ for await (const chunk of completion) {
 
 For detailed WebSocket documentation, see the dedicated [WebSocket API](WebSocket-API) page.
 
-**Connection:** `wss://api.zelstudio.com/ws/generation`
+**Connection:** `wss://api.2dai.io/ws/generation`
 
 **Supported Operations:**
 - `generate_image` - Text-to-image or img2img
@@ -1129,6 +1131,7 @@ interface ImageGenerationOptions {
 interface VideoGenerationOptions {
   imageId?: string;
   imageBuffer?: Buffer;
+  prompt?: string;    // Motion/animation prompt
   duration?: number;  // 1-10 seconds
   fps?: number;       // 8-60 fps
   watermark?: string;

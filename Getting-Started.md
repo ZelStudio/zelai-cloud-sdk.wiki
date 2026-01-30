@@ -15,13 +15,13 @@ This guide will help you install the SDK, obtain an API key, and make your first
 ## Installation
 
 ```bash
-npm install zelai-cloud-sdk
+npm install @2dai/sdk
 ```
 
 or with yarn:
 
 ```bash
-yarn add zelai-cloud-sdk
+yarn add @2dai/sdk
 ```
 
 **Requirements:**
@@ -42,8 +42,8 @@ To use this SDK, you need an API key.
 
 ### Contact
 
-- Twitter/X: [@ZelAICommunity](https://x.com/ZelAICommunity)
-
+- Twitter/X: [@2DAICommunity](https://x.com/2DAICommunity)
+- Telegram: [Token2dAI](https://t.me/Token2dAI)
 
 ---
 
@@ -52,17 +52,17 @@ To use this SDK, you need an API key.
 ### Basic Setup
 
 ```typescript
-import { createClient } from 'zelai-cloud-sdk';
+import { createClient } from '@2dai/sdk';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 ```
 
 ### With Options
 
 ```typescript
-import { createClient } from 'zelai-cloud-sdk';
+import { createClient } from '@2dai/sdk';
 
-const client = createClient('zelai_pk_your_api_key_here', {
+const client = createClient('2dai_pk_your_api_key_here', {
   timeout: 300000,      // Request timeout (default: 5 minutes)
   debug: true,          // Enable debug logging
   wsAutoReconnect: true // Auto-reconnect WebSocket (default: true)
@@ -76,9 +76,9 @@ const client = createClient('zelai_pk_your_api_key_here', {
 ### REST API Example
 
 ```typescript
-import { createClient, STYLES, FORMATS } from 'zelai-cloud-sdk';
+import { createClient, STYLES, FORMATS } from '@2dai/sdk';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 // Generate an image
 const image = await client.generateImage({
@@ -93,9 +93,9 @@ console.log(`Generated image ID: ${image.imageId}`);
 ### WebSocket Example
 
 ```typescript
-import { createClient, STYLES, FORMATS } from 'zelai-cloud-sdk';
+import { createClient, STYLES, FORMATS } from '@2dai/sdk';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 // Connect to WebSocket
 await client.wsConnect();
@@ -119,8 +119,8 @@ await client.close();
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `apiKey` | `string` | required | Your ZelAI API key |
-| `baseUrl` | `string` | `https://api.zelstudio.com` | API base URL |
+| `apiKey` | `string` | required | Your 2DAI API key |
+| `baseUrl` | `string` | `https://api.2dai.io` | API base URL |
 | `timeout` | `number` | `300000` | Request timeout in ms (5 min) |
 | `debug` | `boolean` | `false` | Enable debug logging |
 | `wsAutoReconnect` | `boolean` | `true` | Auto-reconnect on disconnect |

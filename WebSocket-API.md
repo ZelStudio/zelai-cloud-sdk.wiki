@@ -26,7 +26,7 @@ The WebSocket API provides:
 - LLM streaming support
 - Automatic reconnection with backoff
 
-**Connection URL:** `wss://api.zelstudio.com/ws/generation`
+**Connection URL:** `wss://api.2dai.io/ws/generation`
 
 ---
 
@@ -35,9 +35,9 @@ The WebSocket API provides:
 ### Using the SDK (Recommended)
 
 ```typescript
-import { createClient } from 'zelai-cloud-sdk';
+import { createClient } from '@2dai/sdk';
 
-const client = createClient('zelai_pk_your_api_key');
+const client = createClient('2dai_pk_your_api_key');
 
 // Connect and authenticate
 await client.wsConnect();
@@ -143,6 +143,7 @@ await client.wsConnect();
 
 const result = await client.wsGenerateVideo({
   imageId: 'source-image-id',
+  prompt: 'the scene view (the camera) pans left, smooth motion',
   duration: 5,
   fps: 16
 });
@@ -156,6 +157,7 @@ console.log(`${result.result.duration}s at ${result.result.fps}fps`);
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `imageId` | `string` | required | Source image CDN ID |
+| `prompt` | `string` | - | Motion/animation prompt |
 | `duration` | `number` | `5` | Duration in seconds (1-10) |
 | `fps` | `number` | `16` | Frames per second (8-60) |
 
@@ -451,7 +453,7 @@ For custom implementations without the SDK.
 
 ```json
 // Client → Server: Authenticate
-{ "type": "auth", "data": { "apiKey": "zelai_pk_your_key" } }
+{ "type": "auth", "data": { "apiKey": "2dai_pk_your_key" } }
 
 // Server → Client: Auth success
 { "type": "auth_success", "data": { "message": "Authenticated successfully" } }
@@ -476,7 +478,7 @@ For custom implementations without the SDK.
   "requestId": "req_123",
   "data": {
     "imageId": "img_abc123",
-    "url": "https://cdn.zelstudio.com/img_abc123.jpg"
+    "url": "https://cdn.2dai.io/img_abc123.jpg"
   }
 }
 
@@ -649,7 +651,7 @@ For custom implementations without the SDK.
 Configure WebSocket behavior when creating the client.
 
 ```typescript
-const client = createClient('zelai_pk_your_api_key', {
+const client = createClient('2dai_pk_your_api_key', {
   // Auto-reconnect on disconnect (default: true)
   wsAutoReconnect: true,
 

@@ -23,10 +23,10 @@ Complete code examples for common use cases.
 Generate an image with a watermark and download it.
 
 ```typescript
-import { createClient, STYLES, FORMATS } from 'zelai-cloud-sdk';
+import { createClient, STYLES, FORMATS } from '@2dai/sdk';
 import fs from 'fs';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 async function generateAndDownload() {
   try {
@@ -63,10 +63,10 @@ Tiled watermarks, copyright text, and watermark positions.
 ### Tiled Watermark (Full Coverage)
 
 ```typescript
-import { createClient } from 'zelai-cloud-sdk';
+import { createClient } from '@2dai/sdk';
 import fs from 'fs';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 async function tiledWatermark() {
   // Generate image with tiled watermark (repeats across entire image)
@@ -87,10 +87,10 @@ tiledWatermark();
 ### Copyright Text Overlay
 
 ```typescript
-import { createClient } from 'zelai-cloud-sdk';
+import { createClient } from '@2dai/sdk';
 import fs from 'fs';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 async function copyrightOverlay() {
   // Generate image with copyright text
@@ -110,17 +110,17 @@ copyrightOverlay();
 ### Combined Watermark + Copyright
 
 ```typescript
-import { createClient } from 'zelai-cloud-sdk';
+import { createClient } from '@2dai/sdk';
 import fs from 'fs';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 async function combinedProtection() {
   const result = await client.generateImage({
     prompt: 'professional headshot portrait',
     watermark: 'your-watermark-id',
     watermarkPosition: 'southeast',
-    copyright: '© 2024 Photo Studio'
+    copyright: '© 2026 Photo Studio'
   });
 
   console.log('Protected image:', result.imageId);
@@ -161,10 +161,10 @@ for (const position of positions) {
 Generate a video from an image and extract a GIF frame.
 
 ```typescript
-import { createClient, STYLES, FORMATS } from 'zelai-cloud-sdk';
+import { createClient, STYLES, FORMATS } from '@2dai/sdk';
 import fs from 'fs';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 async function generateVideoAndExtractFrame() {
   try {
@@ -176,9 +176,10 @@ async function generateVideoAndExtractFrame() {
     });
     console.log('Image generated:', image.imageId);
 
-    // Generate video from image
+    // Generate video from image with motion prompt
     const video = await client.generateVideo({
       imageId: image.imageId,
+      prompt: 'dancing motion, disco lights flashing',
       duration: 3,
       fps: 16
     });
@@ -221,9 +222,9 @@ generateVideoAndExtractFrame();
 Build a conversational AI with memory and structured JSON output.
 
 ```typescript
-import { createClient } from 'zelai-cloud-sdk';
+import { createClient } from '@2dai/sdk';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 async function chatWithMemory() {
   const memory: string[] = [];
@@ -271,9 +272,9 @@ chatWithMemory();
 Process multiple prompts while respecting rate limits.
 
 ```typescript
-import { createClient, STYLES } from 'zelai-cloud-sdk';
+import { createClient, STYLES } from '@2dai/sdk';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 async function batchGenerate(prompts: string[]) {
   const results = [];
@@ -325,9 +326,9 @@ batchGenerate(prompts).then(results => {
 Stream text responses in real-time using REST SSE.
 
 ```typescript
-import { createClient } from 'zelai-cloud-sdk';
+import { createClient } from '@2dai/sdk';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 async function streamText() {
   console.log('Starting stream...\n');
@@ -381,10 +382,10 @@ console.log('Partial response length:', result.response.length);
 Use WebSocket for real-time generation with progress updates.
 
 ```typescript
-import { createClient } from 'zelai-cloud-sdk';
+import { createClient } from '@2dai/sdk';
 import fs from 'fs';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 async function realtimeGeneration() {
   // Connect to WebSocket
@@ -422,9 +423,10 @@ async function realtimeGeneration() {
       );
     });
 
-    // Generate video via WebSocket
+    // Generate video via WebSocket with motion prompt
     const videoResult = await client.wsGenerateVideo({
       imageId: imageResult.result.imageId,
+      prompt: 'the scene view (the camera) slowly zooms in',
       duration: 3,
       fps: 16
     });
@@ -458,14 +460,14 @@ realtimeGeneration();
 
 ## OpenAI-Compatible Client
 
-Use the OpenAI SDK with ZelAI API.
+Use the OpenAI SDK with 2DAI API.
 
 ```typescript
 import OpenAI from 'openai';
 
 const client = new OpenAI({
-  apiKey: 'zelai_pk_your_api_key_here',
-  baseURL: 'https://api.zelstudio.com/v1'
+  apiKey: '2dai_pk_your_api_key_here',
+  baseURL: 'https://api.2dai.io/v1'
 });
 
 // Non-streaming
@@ -511,9 +513,9 @@ streamChat();
 Analyze images using the LLM's vision capabilities.
 
 ```typescript
-import { createClient } from 'zelai-cloud-sdk';
+import { createClient } from '@2dai/sdk';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 async function analyzeImage() {
   // First generate an image
@@ -550,10 +552,10 @@ analyzeImage();
 Extract text from images using LLM vision capabilities.
 
 ```typescript
-import { createClient } from 'zelai-cloud-sdk';
+import { createClient } from '@2dai/sdk';
 import fs from 'fs';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 async function extractText() {
   // Assuming you have an imageId from a previous generation or upload
@@ -575,9 +577,9 @@ extractText();
 ### Structured OCR with JSON
 
 ```typescript
-import { createClient } from 'zelai-cloud-sdk';
+import { createClient } from '@2dai/sdk';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 async function structuredOCR() {
   const imageId = 'document-image-id';
@@ -605,9 +607,9 @@ structuredOCR();
 ### Reading Signs and Labels
 
 ```typescript
-import { createClient } from 'zelai-cloud-sdk';
+import { createClient } from '@2dai/sdk';
 
-const client = createClient('zelai_pk_your_api_key_here');
+const client = createClient('2dai_pk_your_api_key_here');
 
 async function readSigns() {
   const imageId = 'street-photo-id';
@@ -636,10 +638,10 @@ readSigns();
 A complete workflow combining multiple features.
 
 ```typescript
-import { createClient, STYLES, FORMATS } from 'zelai-cloud-sdk';
+import { createClient, STYLES, FORMATS } from '@2dai/sdk';
 import fs from 'fs';
 
-const client = createClient('zelai_pk_your_api_key_here', {
+const client = createClient('2dai_pk_your_api_key_here', {
   debug: true  // Enable debug logging
 });
 
@@ -676,10 +678,11 @@ async function fullWorkflow() {
   console.log('Upscaled ID:', upscaled.imageId);
   console.log(`Size: ${image.width}x${image.height} -> ${upscaled.width}x${upscaled.height}`);
 
-  // Step 4: Generate video
+  // Step 4: Generate video with motion prompt
   console.log('\nStep 4: Generating video...');
   const video = await client.generateVideo({
     imageId: image.imageId,
+    prompt: 'the scene view (the camera) pans gently, ambient motion, magical atmosphere',
     duration: 5,
     fps: 16
   });

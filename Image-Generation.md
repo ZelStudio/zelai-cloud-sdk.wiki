@@ -20,9 +20,9 @@ Generate images from text prompts.
 ### Basic Usage
 
 ```typescript
-import { createClient, STYLES, FORMATS } from 'zelai-cloud-sdk';
+import { createClient, STYLES, FORMATS } from '@2dai/sdk';
 
-const client = createClient('zelai_pk_your_api_key');
+const client = createClient('2dai_pk_your_api_key');
 
 const result = await client.generateImage({
   prompt: 'a cyberpunk cityscape at night with neon lights',
@@ -73,10 +73,10 @@ const result = await client.generateImage({
 ## Available Styles
 
 ```typescript
-import { STYLES } from 'zelai-cloud-sdk';
+import { STYLES } from '@2dai/sdk';
 
 STYLES.raw         // Raw defaults
-STYLES.realistic   // Realistic ZelAI generation
+STYLES.realistic   // Realistic 2DAI generation
 STYLES.text        // Text & Clarity - optimized for text rendering
 STYLES.ciniji      // Niji anime style with vibrant colors
 STYLES.portrait    // Portrait
@@ -98,7 +98,7 @@ STYLES.paint       // Paint
 ## Available Formats
 
 ```typescript
-import { FORMATS } from 'zelai-cloud-sdk';
+import { FORMATS } from '@2dai/sdk';
 
 FORMATS.portrait    // 9:16 vertical (768x1344)
 FORMATS.landscape   // 16:9 horizontal (1344x768)
@@ -160,7 +160,7 @@ Upscale images 2-4x using AI. No prompt needed.
 ### Basic Upscale
 
 ```typescript
-import { UPSCALE_FACTOR } from 'zelai-cloud-sdk';
+import { UPSCALE_FACTOR } from '@2dai/sdk';
 
 const upscaled = await client.upscaleImage('existing-image-id', {
   factor: 2  // 2x, 3x, or 4x
@@ -179,7 +179,7 @@ console.log(upscaled);
 ### Upscale Constants
 
 ```typescript
-import { UPSCALE_FACTOR } from 'zelai-cloud-sdk';
+import { UPSCALE_FACTOR } from '@2dai/sdk';
 
 UPSCALE_FACTOR.MIN     // 2
 UPSCALE_FACTOR.MAX     // 4

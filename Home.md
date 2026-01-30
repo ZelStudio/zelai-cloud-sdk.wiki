@@ -1,6 +1,6 @@
-# ZelAI SDK Documentation
+# 2DAI SDK Documentation
 
-Welcome to the official documentation for **zelai-cloud-sdk** - the TypeScript/JavaScript SDK for ZelStudio.com Cloud AI Generation API.
+Welcome to the official documentation for **@2dai/sdk** - the TypeScript/JavaScript SDK for 2DAI.io Cloud AI Generation API.
 
 ## Quick Navigation
 
@@ -33,15 +33,15 @@ Welcome to the official documentation for **zelai-cloud-sdk** - the TypeScript/J
 ## Quick Install
 
 ```bash
-npm install zelai-cloud-sdk
+npm install @2dai/sdk
 ```
 
 ## Quick Example
 
 ```typescript
-import { createClient, STYLES, FORMATS } from 'zelai-cloud-sdk';
+import { createClient, STYLES, FORMATS } from '@2dai/sdk';
 
-const client = createClient('zelai_pk_your_api_key');
+const client = createClient('2dai_pk_your_api_key');
 
 // Generate an image
 const image = await client.generateImage({
@@ -56,9 +56,9 @@ console.log('Image ID:', image.imageId);
 ## Need Help?
 
 - [Troubleshooting Guide](Troubleshooting)
-- [GitHub Issues](https://github.com/ZelAICommunity/zelai-cloud-sdk/issues)
-- [Changelog](https://github.com/ZelAICommunity/zelai-cloud-sdk/blob/main/CHANGELOG.md)
+- [GitHub Issues](https://github.com/2DAICommunity/2dai-cloud-sdk/issues)
+- [Changelog](https://github.com/2DAICommunity/2dai-cloud-sdk/blob/main/CHANGELOG.md)
 
 ---
 
-**Version:** 1.7.0 | [View on npm](https://www.npmjs.com/package/zelai-cloud-sdk)
+**Version:** 1.7.0 | [View on npm](https://www.npmjs.com/package/@2dai/sdk)
