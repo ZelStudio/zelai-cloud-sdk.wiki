@@ -1,6 +1,6 @@
 # OpenAI Compatibility
 
-Use 2DAI as a drop-in replacement for OpenAI's API with your favorite AI frameworks.
+Use ZelAI as a drop-in replacement for OpenAI's API with your favorite AI frameworks.
 
 ## Table of Contents
 
@@ -28,9 +28,9 @@ Use 2DAI as a drop-in replacement for OpenAI's API with your favorite AI framewo
 
 ## Overview
 
-2DAI provides a fully OpenAI-compatible API endpoint, allowing you to use existing OpenAI-based tools and frameworks without code changes. Simply point your client to our API and use your 2DAI API key.
+ZelAI provides a fully OpenAI-compatible API endpoint, allowing you to use existing OpenAI-based tools and frameworks without code changes. Simply point your client to our API and use your ZelAI API key.
 
-**Base URL:** `https://api.2dai.io/v1`
+**Base URL:** `https://api.zelstudio.com/v1`
 
 **Key Benefits:**
 - Works with OpenAI SDK, LangChain, LlamaIndex, Vercel AI SDK, and more
@@ -47,8 +47,8 @@ Use 2DAI as a drop-in replacement for OpenAI's API with your favorite AI framewo
 import OpenAI from 'openai';
 
 const client = new OpenAI({
-  apiKey: '2dai_pk_your_api_key_here',
-  baseURL: 'https://api.2dai.io/v1'
+  apiKey: 'zelai_pk_your_api_key_here',
+  baseURL: 'https://api.zelstudio.com/v1'
 });
 
 const response = await client.chat.completions.create({
@@ -85,8 +85,8 @@ npm install openai
 import OpenAI from 'openai';
 
 const client = new OpenAI({
-  apiKey: '2dai_pk_your_api_key_here',
-  baseURL: 'https://api.2dai.io/v1'
+  apiKey: 'zelai_pk_your_api_key_here',
+  baseURL: 'https://api.zelstudio.com/v1'
 });
 
 const completion = await client.chat.completions.create({
@@ -174,7 +174,7 @@ console.log(data);
 
 | Parameter | Support | Notes |
 |-----------|---------|-------|
-| `model` | Yes | Use `"default"` or `"2dai-llm"` |
+| `model` | Yes | Use `"default"` or `"zelai-llm"` |
 | `messages` | Yes | Full support for system/user/assistant roles |
 | `stream` | Yes | SSE streaming with usage in final chunk |
 | `response_format` | Yes | `{ type: 'json_object' }` for JSON mode |
@@ -195,7 +195,7 @@ console.log(data);
   "id": "chatcmpl-abc123",
   "object": "chat.completion",
   "created": 1704067200,
-  "model": "2dai-llm",
+  "model": "zelai-llm",
   "choices": [
     {
       "index": 0,
@@ -221,10 +221,10 @@ console.log(data);
   "object": "list",
   "data": [
     {
-      "id": "2dai-llm",
+      "id": "zelai-llm",
       "object": "model",
       "created": 1704067200,
-      "owned_by": "2dai"
+      "owned_by": "zelai"
     }
   ]
 }
@@ -240,9 +240,9 @@ console.log(data);
 from langchain_openai import ChatOpenAI
 
 llm = ChatOpenAI(
-    model="2dai-llm",
-    openai_api_key="2dai_pk_your_api_key_here",
-    openai_api_base="https://api.2dai.io/v1"
+    model="zelai-llm",
+    openai_api_key="zelai_pk_your_api_key_here",
+    openai_api_base="https://api.zelstudio.com/v1"
 )
 
 # Simple completion
@@ -278,10 +278,10 @@ print(response.content)
 import { ChatOpenAI } from '@langchain/openai';
 
 const llm = new ChatOpenAI({
-  modelName: "2dai-llm",
-  openAIApiKey: "2dai_pk_your_api_key_here",
+  modelName: "zelai-llm",
+  openAIApiKey: "zelai_pk_your_api_key_here",
   configuration: {
-    baseURL: "https://api.2dai.io/v1"
+    baseURL: "https://api.zelstudio.com/v1"
   }
 });
 
@@ -304,9 +304,9 @@ import { StringOutputParser } from '@langchain/core/output_parsers';
 import { ChatPromptTemplate } from '@langchain/core/prompts';
 
 const llm = new ChatOpenAI({
-  modelName: "2dai-llm",
-  openAIApiKey: "2dai_pk_your_api_key_here",
-  configuration: { baseURL: "https://api.2dai.io/v1" }
+  modelName: "zelai-llm",
+  openAIApiKey: "zelai_pk_your_api_key_here",
+  configuration: { baseURL: "https://api.zelstudio.com/v1" }
 });
 
 const prompt = ChatPromptTemplate.fromMessages([
@@ -333,9 +333,9 @@ console.log(result);
 from llama_index.llms.openai_like import OpenAILike
 
 llm = OpenAILike(
-    model="2dai-llm",
-    api_base="https://api.2dai.io/v1",
-    api_key="2dai_pk_your_api_key_here",
+    model="zelai-llm",
+    api_base="https://api.zelstudio.com/v1",
+    api_key="zelai_pk_your_api_key_here",
     is_chat_model=True,
     is_function_calling_model=False
 )
@@ -377,13 +377,13 @@ import { createOpenAI } from '@ai-sdk/openai';
 import { generateText, streamText } from 'ai';
 
 const openai = createOpenAI({
-  apiKey: '2dai_pk_your_api_key_here',
-  baseURL: 'https://api.2dai.io/v1'
+  apiKey: 'zelai_pk_your_api_key_here',
+  baseURL: 'https://api.zelstudio.com/v1'
 });
 
 // Non-streaming
 const { text } = await generateText({
-  model: openai('2dai-llm'),
+  model: openai('zelai-llm'),
   prompt: 'What is the capital of France?'
 });
 
@@ -394,7 +394,7 @@ console.log(text);
 
 ```typescript
 const { textStream } = await streamText({
-  model: openai('2dai-llm'),
+  model: openai('zelai-llm'),
   prompt: 'Write a haiku about programming'
 });
 
@@ -407,7 +407,7 @@ for await (const chunk of textStream) {
 
 ```typescript
 const { text } = await generateText({
-  model: openai('2dai-llm'),
+  model: openai('zelai-llm'),
   system: 'You are a helpful coding assistant.',
   messages: [
     { role: 'user', content: 'How do I read a file in Node.js?' },
@@ -425,15 +425,15 @@ import { createOpenAI } from '@ai-sdk/openai';
 import { streamText } from 'ai';
 
 const openai = createOpenAI({
-  apiKey: process.env.TWODAI_API_KEY,
-  baseURL: 'https://api.2dai.io/v1'
+  apiKey: process.env.ZELAI_API_KEY,
+  baseURL: 'https://api.zelstudio.com/v1'
 });
 
 export async function POST(req: Request) {
   const { messages } = await req.json();
 
   const result = await streamText({
-    model: openai('2dai-llm'),
+    model: openai('zelai-llm'),
     messages
   });
 
@@ -450,9 +450,9 @@ from autogen import ConversableAgent
 
 config_list = [
     {
-        "model": "2dai-llm",
-        "api_key": "2dai_pk_your_api_key_here",
-        "base_url": "https://api.2dai.io/v1"
+        "model": "zelai-llm",
+        "api_key": "zelai_pk_your_api_key_here",
+        "base_url": "https://api.zelstudio.com/v1"
     }
 ]
 
@@ -484,9 +484,9 @@ from haystack.components.generators.chat import OpenAIChatGenerator
 from haystack.dataclasses import ChatMessage
 
 generator = OpenAIChatGenerator(
-    api_key="2dai_pk_your_api_key_here",
-    api_base_url="https://api.2dai.io/v1",
-    model="2dai-llm"
+    api_key="zelai_pk_your_api_key_here",
+    api_base_url="https://api.zelstudio.com/v1",
+    model="zelai-llm"
 )
 
 messages = [
@@ -505,11 +505,11 @@ print(response["replies"][0].content)
 **Non-Streaming:**
 
 ```bash
-curl https://api.2dai.io/v1/chat/completions \
-  -H "Authorization: Bearer 2dai_pk_your_api_key_here" \
+curl https://api.zelstudio.com/v1/chat/completions \
+  -H "Authorization: Bearer zelai_pk_your_api_key_here" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "2dai-llm",
+    "model": "zelai-llm",
     "messages": [
       {"role": "system", "content": "You are a helpful assistant."},
       {"role": "user", "content": "Hello!"}
@@ -520,11 +520,11 @@ curl https://api.2dai.io/v1/chat/completions \
 **Streaming:**
 
 ```bash
-curl https://api.2dai.io/v1/chat/completions \
-  -H "Authorization: Bearer 2dai_pk_your_api_key_here" \
+curl https://api.zelstudio.com/v1/chat/completions \
+  -H "Authorization: Bearer zelai_pk_your_api_key_here" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "2dai-llm",
+    "model": "zelai-llm",
     "messages": [{"role": "user", "content": "Hello!"}],
     "stream": true
   }'
@@ -533,18 +533,18 @@ curl https://api.2dai.io/v1/chat/completions \
 **List Models:**
 
 ```bash
-curl https://api.2dai.io/v1/models \
-  -H "Authorization: Bearer 2dai_pk_your_api_key_here"
+curl https://api.zelstudio.com/v1/models \
+  -H "Authorization: Bearer zelai_pk_your_api_key_here"
 ```
 
 **JSON Mode:**
 
 ```bash
-curl https://api.2dai.io/v1/chat/completions \
-  -H "Authorization: Bearer 2dai_pk_your_api_key_here" \
+curl https://api.zelstudio.com/v1/chat/completions \
+  -H "Authorization: Bearer zelai_pk_your_api_key_here" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "2dai-llm",
+    "model": "zelai-llm",
     "messages": [{"role": "user", "content": "List 3 colors as JSON array"}],
     "response_format": {"type": "json_object"}
   }'
@@ -554,7 +554,7 @@ curl https://api.2dai.io/v1/chat/completions \
 
 ## Migration Guide
 
-Migrating from OpenAI to 2DAI requires only two changes:
+Migrating from OpenAI to ZelAI requires only two changes:
 
 ### Before (OpenAI)
 
@@ -567,14 +567,14 @@ const client = new OpenAI({
 });
 ```
 
-### After (2DAI)
+### After (ZelAI)
 
 ```typescript
 import OpenAI from 'openai';
 
 const client = new OpenAI({
-  apiKey: '2dai_pk_your_api_key_here',
-  baseURL: 'https://api.2dai.io/v1'
+  apiKey: 'zelai_pk_your_api_key_here',
+  baseURL: 'https://api.zelstudio.com/v1'
 });
 ```
 
@@ -585,8 +585,8 @@ const client = new OpenAI({
 OPENAI_API_KEY=sk-...
 
 # After
-OPENAI_API_KEY=2dai_pk_your_api_key_here
-OPENAI_BASE_URL=https://api.2dai.io/v1
+OPENAI_API_KEY=zelai_pk_your_api_key_here
+OPENAI_BASE_URL=https://api.zelstudio.com/v1
 ```
 
 ---
@@ -603,7 +603,7 @@ OPENAI_BASE_URL=https://api.2dai.io/v1
 | Temperature control | Accepted but not applied |
 | Max tokens control | Accepted but not applied |
 
-> **Note:** For image analysis, use the native 2DAI SDK's `describeImage()` method. See [LLM Text Generation](LLM-Text-Generation#image-description-vision).
+> **Note:** For image analysis, use the native ZelAI SDK's `describeImage()` method. See [LLM Text Generation](LLM-Text-Generation#image-description-vision).
 
 ---
 

@@ -1,6 +1,6 @@
-# 2DAI SDK Documentation
+# ZelAI SDK Documentation
 
-Welcome to the official documentation for **@2dai/sdk** - the TypeScript/JavaScript SDK for 2DAI.io Cloud AI Generation API.
+Welcome to the official documentation for **zelai-cloud-sdk** - the TypeScript/JavaScript SDK for ZelStudio.com Cloud AI Generation API.
 
 ## Quick Navigation
 
@@ -11,6 +11,7 @@ Welcome to the official documentation for **@2dai/sdk** - the TypeScript/JavaScr
 | [Video Generation](Video-Generation) | Image-to-video creation |
 | [LLM & Streaming](LLM-Text-Generation) | Text generation, streaming, OpenAI-compatible API |
 | [OpenAI Compatibility](OpenAI-Compatibility) | Framework integrations: LangChain, Vercel AI, LlamaIndex |
+| [AI Agent Integration](AI-Agent-Integration) | Enable AI agents (Claude, GPT, etc.) to use the SDK |
 | [CDN Operations](CDN-Operations) | Downloads, watermarks, format conversion |
 | [WebSocket API](WebSocket-API) | Real-time generation with progress updates |
 | [API Reference](API-Reference) | Complete endpoint documentation |
@@ -33,15 +34,15 @@ Welcome to the official documentation for **@2dai/sdk** - the TypeScript/JavaScr
 ## Quick Install
 
 ```bash
-npm install @2dai/sdk
+npm install zelai-cloud-sdk
 ```
 
 ## Quick Example
 
 ```typescript
-import { createClient, STYLES, FORMATS } from '@2dai/sdk';
+import { createClient, STYLES, FORMATS } from 'zelai-cloud-sdk';
 
-const client = createClient('2dai_pk_your_api_key');
+const client = createClient('zelai_pk_your_api_key');
 
 // Generate an image
 const image = await client.generateImage({
@@ -56,9 +57,9 @@ console.log('Image ID:', image.imageId);
 ## Need Help?
 
 - [Troubleshooting Guide](Troubleshooting)
-- [GitHub Issues](https://github.com/2DAICommunity/2dai-cloud-sdk/issues)
-- [Changelog](https://github.com/2DAICommunity/2dai-cloud-sdk/blob/main/CHANGELOG.md)
+- [GitHub Issues](https://github.com/ZelStudio/zelai-cloud-sdk/issues)
+- [Changelog](https://github.com/ZelStudio/zelai-cloud-sdk/blob/main/CHANGELOG.md)
 
 ---
 
-**Version:** 1.10.0 | [View on npm](https://www.npmjs.com/package/@2dai/sdk)
+**Version:** 1.11.0 | [View on npm](https://www.npmjs.com/package/zelai-cloud-sdk)

@@ -1,6 +1,6 @@
 # API Reference
 
-Complete reference of all REST and WebSocket endpoints available in the 2DAI API.
+Complete reference of all REST and WebSocket endpoints available in the ZelAI API.
 
 ## Table of Contents
 
@@ -336,7 +336,7 @@ Recent usage logs with filtering.
         "tokensUsed": 118,
         "metadata": {
           "promptLength": 17,
-          "model": "2DAI-LLM",
+          "model": "ZelAI-LLM",
           "tokensUsed": 118,
           "promptTokens": 112,
           "completionTokens": 6,
@@ -932,10 +932,10 @@ Drop-in compatibility with OpenAI's API format.
   "object": "list",
   "data": [
     {
-      "id": "2DAI-LLM",
+      "id": "ZelAI-LLM",
       "object": "model",
       "created": 1769121035,
-      "owned_by": "2DAI"
+      "owned_by": "ZelAI"
     }
   ]
 }
@@ -945,17 +945,17 @@ Drop-in compatibility with OpenAI's API format.
 |-------|------|-------------|
 | `object` | string | Always `"list"` |
 | `data` | array | Array of available models |
-| `data[].id` | string | Model identifier (`2DAI-LLM`) |
+| `data[].id` | string | Model identifier (`ZelAI-LLM`) |
 | `data[].object` | string | Always `"model"` |
 | `data[].created` | number | Unix timestamp of model creation |
-| `data[].owned_by` | string | Model owner (`2DAI`) |
+| `data[].owned_by` | string | Model owner (`ZelAI`) |
 
 ### POST /v1/chat/completions (non-streaming)
 
 **Request:**
 ```json
 {
-  "model": "2DAI-LLM",
+  "model": "ZelAI-LLM",
   "messages": [
     { "role": "system", "content": "You are a helpful assistant." },
     { "role": "user", "content": "Hello!" }
@@ -967,7 +967,7 @@ Drop-in compatibility with OpenAI's API format.
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `model` | string | No | Model ID: `2DAI-LLM` or `default` |
+| `model` | string | No | Model ID: `ZelAI-LLM` or `default` |
 | `messages` | array | Yes | Array of chat messages |
 | `messages[].role` | string | Yes | Message role: `system`, `user`, `assistant` |
 | `messages[].content` | string | Yes | Message content |
@@ -1006,7 +1006,7 @@ Drop-in compatibility with OpenAI's API format.
 | `id` | string | Unique completion ID |
 | `object` | string | Always `"chat.completion"` |
 | `created` | number | Unix timestamp |
-| `model` | string | Model used (`2DAI-LLM`) |
+| `model` | string | Model used (`ZelAI-LLM`) |
 | `choices` | array | Array of completion choices |
 | `choices[].index` | number | Choice index (always `0`) |
 | `choices[].message.role` | string | Always `"assistant"` |
@@ -1016,14 +1016,14 @@ Drop-in compatibility with OpenAI's API format.
 | `usage.completion_tokens` | number | Output tokens generated |
 | `usage.total_tokens` | number | Total tokens used |
 
-> **Note:** Use model `"2DAI-LLM"` or `"default"` for the request.
+> **Note:** Use model `"ZelAI-LLM"` or `"default"` for the request.
 
 ### POST /v1/chat/completions (streaming)
 
 **Request:**
 ```json
 {
-  "model": "2DAI-LLM",
+  "model": "ZelAI-LLM",
   "messages": [{ "role": "user", "content": "Hi!" }],
   "stream": true
 }
@@ -1062,8 +1062,8 @@ data: [DONE]
 import OpenAI from 'openai';
 
 const client = new OpenAI({
-  apiKey: '2dai_pk_your_key',
-  baseURL: 'https://api.2dai.io/v1'
+  apiKey: 'zelai_pk_your_key',
+  baseURL: 'https://api.zelstudio.com/v1'
 });
 
 // Works exactly like OpenAI API
@@ -1078,14 +1078,14 @@ for await (const chunk of completion) {
 }
 ```
 
-> **Note:** Use model `"2dai-llm"` or `"default"` for the request.
+> **Note:** Use model `"zelai-llm"` or `"default"` for the request.
 
 ### POST /v1/chat/completions (streaming)
 
 **Request:**
 ```json
 {
-  "model": "2DAI-LLM",
+  "model": "ZelAI-LLM",
   "messages": [{ "role": "user", "content": "Hi!" }],
   "stream": true
 }
@@ -1124,8 +1124,8 @@ data: [DONE]
 import OpenAI from 'openai';
 
 const client = new OpenAI({
-  apiKey: '2dai_pk_your_key',
-  baseURL: 'https://api.2dai.io/v1'
+  apiKey: 'zelai_pk_your_key',
+  baseURL: 'https://api.zelstudio.com/v1'
 });
 
 // Works exactly like OpenAI API
@@ -1146,7 +1146,7 @@ for await (const chunk of completion) {
 
 For detailed WebSocket documentation, see the dedicated [WebSocket API](WebSocket-API) page.
 
-**Connection:** `wss://api.2dai.io/ws/generation`
+**Connection:** `wss://api.zelstudio.com/ws/generation`
 
 **Supported Operations:**
 - `generate_image` - Text-to-image, img2img, or imgs2img (dual-image with `imageId2`)

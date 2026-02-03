@@ -48,13 +48,13 @@ if (remaining && remaining < batchSize) {
 **Problem:** Your API key is invalid or expired.
 
 **Solution:**
-- Verify your API key starts with `2dai_pk_`
+- Verify your API key starts with `zelai_pk_`
 - Check that the key hasn't been revoked
 - Ensure you're using the correct environment (production vs staging)
 
 ```typescript
 // Validate API key format before use
-if (!apiKey.startsWith('2dai_pk_')) {
+if (!apiKey.startsWith('zelai_pk_')) {
   throw new Error('Invalid API key format');
 }
 ```
@@ -67,7 +67,7 @@ if (!apiKey.startsWith('2dai_pk_')) {
 
 **Solution:**
 ```typescript
-const client = createClient('2dai_pk_...', {
+const client = createClient('zelai_pk_...', {
   timeout: 600000  // Increase to 10 minutes for long operations
 });
 ```
@@ -106,7 +106,7 @@ const client = createClient('2dai_pk_...', {
 
 3. **Try different styles**
    ```typescript
-   import { STYLES } from '@2dai/sdk';
+   import { STYLES } from 'zelai-cloud-sdk';
 
    // For realistic photos
    STYLES.realistic.id
@@ -223,7 +223,7 @@ const response = await axios.get(cdnUrl, {
 
 **Solution:**
 ```typescript
-const client = createClient('2dai_pk_...', {
+const client = createClient('zelai_pk_...', {
   // Enable auto-reconnect (default)
   wsAutoReconnect: true,
 
@@ -280,7 +280,7 @@ await controller.done;
 Enable debug mode to see detailed request/response logs:
 
 ```typescript
-const client = createClient('2dai_pk_...', {
+const client = createClient('zelai_pk_...', {
   debug: true
 });
 ```
@@ -309,7 +309,7 @@ if (remaining && remaining < batchSize) {
 ### 2. Use Appropriate Styles
 
 ```typescript
-import { STYLES } from '@2dai/sdk';
+import { STYLES } from 'zelai-cloud-sdk';
 
 // Match style to use case
 const productPhoto = STYLES.realistic.id;
@@ -441,7 +441,7 @@ Need help? Here are your options:
 
 1. **Documentation**: Check this Wiki for detailed guides
 2. **GitHub Issues**: Report bugs or request features
-3. **Email Support**: Contact [support@2dai.io](mailto:support@2dai.io)
+3. **Email Support**: Contact [support@zelstudio.com](mailto:support@zelstudio.com)
 
 ### Enterprise Support
 
@@ -450,7 +450,7 @@ For enterprise customers:
 - Higher rate limits and dedicated infrastructure
 - Priority support and SLA guarantees
 
-Contact [enterprise@2dai.io](mailto:enterprise@2dai.io) for more information.
+Contact [support@zelstudio.com](mailto:support@zelstudio.com) for more information.
 
 ---
 

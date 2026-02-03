@@ -19,9 +19,9 @@ Generate videos from static images using AI.
 Create videos from existing images using the `generateVideo()` method.
 
 ```typescript
-import { createClient } from '@2dai/sdk';
+import { createClient } from 'zelai-cloud-sdk';
 
-const client = createClient('2dai_pk_your_api_key');
+const client = createClient('zelai_pk_your_api_key');
 
 const video = await client.generateVideo({
   imageId: '550e8400-e29b-41d4-a716-446655440000',
@@ -275,7 +275,7 @@ interface VideoGenerationResult {
 ## Video Limits
 
 ```typescript
-import { VIDEO_DURATION, VIDEO_FPS } from '@2dai/sdk';
+import { VIDEO_DURATION, VIDEO_FPS } from 'zelai-cloud-sdk';
 
 VIDEO_DURATION.MIN     // 1 second
 VIDEO_DURATION.MAX     // 10 seconds

@@ -23,10 +23,10 @@ Complete code examples for common use cases.
 Generate an image with a watermark and download it.
 
 ```typescript
-import { createClient, STYLES, FORMATS } from '@2dai/sdk';
+import { createClient, STYLES, FORMATS } from 'zelai-cloud-sdk';
 import fs from 'fs';
 
-const client = createClient('2dai_pk_your_api_key_here');
+const client = createClient('zelai_pk_your_api_key_here');
 
 async function generateAndDownload() {
   try {
@@ -63,10 +63,10 @@ Tiled watermarks, copyright text, and watermark positions.
 ### Tiled Watermark (Full Coverage)
 
 ```typescript
-import { createClient } from '@2dai/sdk';
+import { createClient } from 'zelai-cloud-sdk';
 import fs from 'fs';
 
-const client = createClient('2dai_pk_your_api_key_here');
+const client = createClient('zelai_pk_your_api_key_here');
 
 async function tiledWatermark() {
   // Generate image with tiled watermark (repeats across entire image)
@@ -87,10 +87,10 @@ tiledWatermark();
 ### Copyright Text Overlay
 
 ```typescript
-import { createClient } from '@2dai/sdk';
+import { createClient } from 'zelai-cloud-sdk';
 import fs from 'fs';
 
-const client = createClient('2dai_pk_your_api_key_here');
+const client = createClient('zelai_pk_your_api_key_here');
 
 async function copyrightOverlay() {
   // Generate image with copyright text
@@ -110,10 +110,10 @@ copyrightOverlay();
 ### Combined Watermark + Copyright
 
 ```typescript
-import { createClient } from '@2dai/sdk';
+import { createClient } from 'zelai-cloud-sdk';
 import fs from 'fs';
 
-const client = createClient('2dai_pk_your_api_key_here');
+const client = createClient('zelai_pk_your_api_key_here');
 
 async function combinedProtection() {
   const result = await client.generateImage({
@@ -161,10 +161,10 @@ for (const position of positions) {
 Generate a video from an image and extract a GIF frame.
 
 ```typescript
-import { createClient, STYLES, FORMATS } from '@2dai/sdk';
+import { createClient, STYLES, FORMATS } from 'zelai-cloud-sdk';
 import fs from 'fs';
 
-const client = createClient('2dai_pk_your_api_key_here');
+const client = createClient('zelai_pk_your_api_key_here');
 
 async function generateVideoAndExtractFrame() {
   try {
@@ -222,9 +222,9 @@ generateVideoAndExtractFrame();
 Build a conversational AI with memory and structured JSON output.
 
 ```typescript
-import { createClient } from '@2dai/sdk';
+import { createClient } from 'zelai-cloud-sdk';
 
-const client = createClient('2dai_pk_your_api_key_here');
+const client = createClient('zelai_pk_your_api_key_here');
 
 async function chatWithMemory() {
   const memory: string[] = [];
@@ -272,9 +272,9 @@ chatWithMemory();
 Process multiple prompts while respecting rate limits.
 
 ```typescript
-import { createClient, STYLES } from '@2dai/sdk';
+import { createClient, STYLES } from 'zelai-cloud-sdk';
 
-const client = createClient('2dai_pk_your_api_key_here');
+const client = createClient('zelai_pk_your_api_key_here');
 
 async function batchGenerate(prompts: string[]) {
   const results = [];
@@ -326,9 +326,9 @@ batchGenerate(prompts).then(results => {
 Stream text responses in real-time using REST SSE.
 
 ```typescript
-import { createClient } from '@2dai/sdk';
+import { createClient } from 'zelai-cloud-sdk';
 
-const client = createClient('2dai_pk_your_api_key_here');
+const client = createClient('zelai_pk_your_api_key_here');
 
 async function streamText() {
   console.log('Starting stream...\n');
@@ -382,10 +382,10 @@ console.log('Partial response length:', result.response.length);
 Use WebSocket for real-time generation with progress updates.
 
 ```typescript
-import { createClient } from '@2dai/sdk';
+import { createClient } from 'zelai-cloud-sdk';
 import fs from 'fs';
 
-const client = createClient('2dai_pk_your_api_key_here');
+const client = createClient('zelai_pk_your_api_key_here');
 
 async function realtimeGeneration() {
   // Connect to WebSocket
@@ -460,14 +460,14 @@ realtimeGeneration();
 
 ## OpenAI-Compatible Client
 
-Use the OpenAI SDK with 2DAI API.
+Use the OpenAI SDK with ZelAI API.
 
 ```typescript
 import OpenAI from 'openai';
 
 const client = new OpenAI({
-  apiKey: '2dai_pk_your_api_key_here',
-  baseURL: 'https://api.2dai.io/v1'
+  apiKey: 'zelai_pk_your_api_key_here',
+  baseURL: 'https://api.zelstudio.com/v1'
 });
 
 // Non-streaming
@@ -513,9 +513,9 @@ streamChat();
 Analyze images using the LLM's vision capabilities.
 
 ```typescript
-import { createClient } from '@2dai/sdk';
+import { createClient } from 'zelai-cloud-sdk';
 
-const client = createClient('2dai_pk_your_api_key_here');
+const client = createClient('zelai_pk_your_api_key_here');
 
 async function analyzeImage() {
   // First generate an image
@@ -552,10 +552,10 @@ analyzeImage();
 Extract text from images using LLM vision capabilities.
 
 ```typescript
-import { createClient } from '@2dai/sdk';
+import { createClient } from 'zelai-cloud-sdk';
 import fs from 'fs';
 
-const client = createClient('2dai_pk_your_api_key_here');
+const client = createClient('zelai_pk_your_api_key_here');
 
 async function extractText() {
   // Assuming you have an imageId from a previous generation or upload
@@ -577,9 +577,9 @@ extractText();
 ### Structured OCR with JSON
 
 ```typescript
-import { createClient } from '@2dai/sdk';
+import { createClient } from 'zelai-cloud-sdk';
 
-const client = createClient('2dai_pk_your_api_key_here');
+const client = createClient('zelai_pk_your_api_key_here');
 
 async function structuredOCR() {
   const imageId = 'document-image-id';
@@ -607,9 +607,9 @@ structuredOCR();
 ### Reading Signs and Labels
 
 ```typescript
-import { createClient } from '@2dai/sdk';
+import { createClient } from 'zelai-cloud-sdk';
 
-const client = createClient('2dai_pk_your_api_key_here');
+const client = createClient('zelai_pk_your_api_key_here');
 
 async function readSigns() {
   const imageId = 'street-photo-id';
@@ -638,10 +638,10 @@ readSigns();
 A complete workflow combining multiple features.
 
 ```typescript
-import { createClient, STYLES, FORMATS } from '@2dai/sdk';
+import { createClient, STYLES, FORMATS } from 'zelai-cloud-sdk';
 import fs from 'fs';
 
-const client = createClient('2dai_pk_your_api_key_here', {
+const client = createClient('zelai_pk_your_api_key_here', {
   debug: true  // Enable debug logging
 });
 

@@ -26,7 +26,7 @@ The WebSocket API provides:
 - LLM streaming support
 - Automatic reconnection with backoff
 
-**Connection URL:** `wss://api.2dai.io/ws/generation`
+**Connection URL:** `wss://api.zelstudio.com/ws/generation`
 
 ---
 
@@ -35,9 +35,9 @@ The WebSocket API provides:
 ### Using the SDK (Recommended)
 
 ```typescript
-import { createClient } from '@2dai/sdk';
+import { createClient } from 'zelai-cloud-sdk';
 
-const client = createClient('2dai_pk_your_api_key');
+const client = createClient('zelai_pk_your_api_key');
 
 // Connect and authenticate
 await client.wsConnect();
@@ -466,7 +466,7 @@ For custom implementations without the SDK.
 
 ```json
 // Client → Server: Authenticate
-{ "type": "auth", "data": { "apiKey": "2dai_pk_your_key" } }
+{ "type": "auth", "data": { "apiKey": "zelai_pk_your_key" } }
 
 // Server → Client: Auth success
 { "type": "auth_success", "data": { "message": "Authenticated successfully" } }
@@ -491,7 +491,7 @@ For custom implementations without the SDK.
   "requestId": "req_123",
   "data": {
     "imageId": "img_abc123",
-    "url": "https://cdn.2dai.io/img_abc123.jpg"
+    "url": "https://cdn.zelstudio.com/img_abc123.jpg"
   }
 }
 
@@ -664,7 +664,7 @@ For custom implementations without the SDK.
 Configure WebSocket behavior when creating the client.
 
 ```typescript
-const client = createClient('2dai_pk_your_api_key', {
+const client = createClient('zelai_pk_your_api_key', {
   // Auto-reconnect on disconnect (default: true)
   wsAutoReconnect: true,
 

@@ -22,9 +22,9 @@ Use `downloadFromCDN()` to download images or videos with automatic authenticati
 
 ```typescript
 import fs from 'fs';
-import { createClient } from '@2dai/sdk';
+import { createClient } from 'zelai-cloud-sdk';
 
-const client = createClient('2dai_pk_your_api_key');
+const client = createClient('zelai_pk_your_api_key');
 
 const { buffer, mimeType, size } = await client.downloadFromCDN(imageId);
 fs.writeFileSync('image.jpg', buffer);
@@ -179,26 +179,26 @@ For direct URL access without the SDK, include the `Authorization` header.
 
 ```bash
 # Download image
-curl -H "Authorization: Bearer 2dai_pk_your_api_key" \
-  "https://api.2dai.io/api/v1/cdn/{imageId}.jpg" \
+curl -H "Authorization: Bearer zelai_pk_your_api_key" \
+  "https://api.zelstudio.com/api/v1/cdn/{imageId}.jpg" \
   -o image.jpg
 
 # With resize
-curl -H "Authorization: Bearer 2dai_pk_your_api_key" \
-  "https://api.2dai.io/api/v1/cdn/{imageId}.jpg?w=256&h=256" \
+curl -H "Authorization: Bearer zelai_pk_your_api_key" \
+  "https://api.zelstudio.com/api/v1/cdn/{imageId}.jpg?w=256&h=256" \
   -o thumbnail.jpg
 
 # Extract video frame at 1.5 seconds
-curl -H "Authorization: Bearer 2dai_pk_your_api_key" \
-  "https://api.2dai.io/api/v1/cdn/{videoId}.jpg?seek=1500" \
+curl -H "Authorization: Bearer zelai_pk_your_api_key" \
+  "https://api.zelstudio.com/api/v1/cdn/{videoId}.jpg?seek=1500" \
   -o frame.jpg
 ```
 
 ### Fetch API (Browser/Node.js)
 
 ```typescript
-const apiKey = '2dai_pk_your_api_key';
-const baseUrl = 'https://api.2dai.io';
+const apiKey = 'zelai_pk_your_api_key';
+const baseUrl = 'https://api.zelstudio.com';
 
 // Download image
 const response = await fetch(`${baseUrl}/api/v1/cdn/${imageId}.jpg`, {
@@ -221,8 +221,8 @@ fs.writeFileSync('image.jpg', Buffer.from(buffer));
 import axios from 'axios';
 import fs from 'fs';
 
-const baseUrl = 'https://api.2dai.io';
-const apiKey = '2dai_pk_your_api_key';
+const baseUrl = 'https://api.zelstudio.com';
+const apiKey = 'zelai_pk_your_api_key';
 
 // Download image
 const response = await axios.get(

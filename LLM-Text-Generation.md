@@ -18,9 +18,9 @@ Generate text using AI with support for streaming, memory, JSON output, and Open
 ## Basic Usage
 
 ```typescript
-import { createClient } from '@2dai/sdk';
+import { createClient } from 'zelai-cloud-sdk';
 
-const client = createClient('2dai_pk_your_api_key');
+const client = createClient('zelai_pk_your_api_key');
 
 const result = await client.generateText({
   prompt: 'Write a short poem about AI and creativity'
@@ -190,8 +190,8 @@ Drop-in replacement for OpenAI's `/v1/chat/completions` endpoint.
 import OpenAI from 'openai';
 
 const client = new OpenAI({
-  apiKey: '2dai_pk_your_api_key_here',
-  baseURL: 'https://api.2dai.io/v1'
+  apiKey: 'zelai_pk_your_api_key_here',
+  baseURL: 'https://api.zelstudio.com/v1'
 });
 
 // Non-streaming
@@ -228,7 +228,7 @@ for await (const chunk of stream) {
 ### Direct HTTP Request
 
 ```typescript
-const response = await fetch('https://api.2dai.io/v1/chat/completions', {
+const response = await fetch('https://api.zelstudio.com/v1/chat/completions', {
   method: 'POST',
   headers: {
     'Authorization': `Bearer ${apiKey}`,
@@ -251,7 +251,7 @@ console.log(data.choices[0].message.content);
 ### JSON Mode
 
 ```typescript
-const response = await fetch('https://api.2dai.io/v1/chat/completions', {
+const response = await fetch('https://api.zelstudio.com/v1/chat/completions', {
   method: 'POST',
   headers: {
     'Authorization': `Bearer ${apiKey}`,
@@ -271,7 +271,7 @@ const response = await fetch('https://api.2dai.io/v1/chat/completions', {
 
 | Parameter | Supported | Notes |
 |-----------|-----------|-------|
-| `model` | Yes | Accepted, uses 2DAI's model |
+| `model` | Yes | Accepted, uses ZelAI's model |
 | `messages` | Yes | Full support for system/user/assistant roles |
 | `stream` | Yes | SSE streaming with usage in final chunk |
 | `response_format` | Yes | `{ type: 'json_object' }` for JSON mode |
@@ -285,7 +285,7 @@ const response = await fetch('https://api.2dai.io/v1/chat/completions', {
   "id": "chatcmpl-abc123",
   "object": "chat.completion",
   "created": 1704067200,
-  "model": "2dai-llm",
+  "model": "zelai-llm",
   "choices": [{
     "index": 0,
     "message": {
